@@ -16,6 +16,7 @@ v slovenčine. Placeholdery: `<ip>`, `<target>`, `<url>`, `<user>`, `<pass>`.
 | 03 | [DNS enumeration](./03-dns-enumeration.md) | `dig`, zone transfer, subdomain brute-force |
 | 04 | [Network services](./04-network-services.md) | FTP, SMB, NFS, SMTP, IMAP/POP3, SNMP, DB, IPMI, SSH, WinRM |
 | 05 | [Exploitation & privesc](./05-exploitation-and-privesc.md) | reverse shelly, file transfer, searchsploit/msf, privesc |
+| 06 | [File transfers](./06-file-transfers.md) | Windows/Linux prenos: PowerShell, SMB, FTP, base64, WebDAV |
 | 99 | [Resources](./99-resources.md) | cheat-sheety, frameworky, OSINT, wordlisty |
 
 ---
@@ -30,6 +31,7 @@ Typický postup pri boxe:
 4. **Web** – ak je 80/443/iný HTTP: [Web reconnaissance](./02-web-reconnaissance.md).
 5. **Exploitation** – `searchsploit`, zneužitie misconfigu, získanie shellu.
 6. **Privilege escalation** – [privesc](./05-exploitation-and-privesc.md).
+7. **Prenos nástrojov / lootu** – [file transfers](./06-file-transfers.md) (linpeas, nc, exfil).
 
 **HTB tip:** veľa boxov používa vlastné domény (`*.htb`). Vždy pridaj do `/etc/hosts`:
 

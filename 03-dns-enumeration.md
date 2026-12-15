@@ -27,7 +27,7 @@ DNS beží na porte **53** (UDP pre dotazy, TCP pre zone transfer / veľké odpo
 
 ```bash
 dig ns <domena> @<ip>              # name servery
-dig CH TXT version.bind <ip>       # verzia DNS servera (BIND)
+dig CH TXT version.bind @<ip>      # verzia DNS servera (BIND) – pozor na @
 dig any <domena> @<ip>             # všetky záznamy
 ```
 

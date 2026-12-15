@@ -2,6 +2,9 @@
 
 [⬅️ Späť na README](./README.md)
 
+Prvý krok na každom boxe: zisti živé hosty a otvorené porty. Typický postup –
+rýchly scan všetkých portov (`-p-`), potom hĺbkový `-sC -sV` len na nájdené porty.
+
 ## Nmap
 
 ### Host discovery (zisti živé hosty)
@@ -86,13 +89,22 @@ nmap <ip> --script "smb-*"          # wildcard
 ### Timing & performance
 
 ```bash
-nmap <ip> -T<0-5>                   # 0 = paranoid/sneaky ... 5 = insane (hlučné)
+nmap <ip> -T<0-5>                   # 0 = najpomalšie/najtichšie ... 5 = najrýchlejšie/najhlučnejšie
 nmap <ip> --initial-rtt-timeout 50ms
 nmap <ip> --max-retries 1
 nmap <ip> --min-rate 300            # min. paketov/s
 ```
 
-> Mnemotechnika: `-T0` sneaky (pomalé, tiché), `-T5` very sus (rýchle, hlučné).
+| `-T` | Názov | Použitie |
+|------|-------|----------|
+| `-T0` | paranoid | IDS evasion, extrémne pomalé |
+| `-T1` | sneaky | tiché, pomalé |
+| `-T2` | polite | šetrí šírku pásma |
+| `-T3` | normal | **default** |
+| `-T4` | aggressive | bežne na HTB / rýchle laby |
+| `-T5` | insane | najrýchlejšie, môže strácať pakety (hlučné) |
+
+> Mnemotechnika: `-T0` = paranoid (pomalé, tiché), `-T5` = insane (rýchle, hlučné).
 
 ### Firewall / IDS / IPS evasion
 

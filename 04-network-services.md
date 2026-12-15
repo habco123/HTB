@@ -96,8 +96,8 @@ done
 
 ```bash
 curl -k 'imaps://<ip>' --user <user>:<pass> -v
-openssl s_client -connect <ip>:imaps      # 993
-openssl s_client -connect <ip>:pop3s      # 995
+openssl s_client -connect <ip>:993        # IMAPS (interaktívne, potom IMAP príkazy)
+openssl s_client -connect <ip>:995        # POP3S
 ```
 
 **IMAP príkazy:** `a LOGIN user pass`, `a LIST "" *`, `a SELECT INBOX`, `a FETCH <id> all`, `a LOGOUT`
@@ -110,9 +110,13 @@ openssl s_client -connect <ip>:pop3s      # 995
 ```bash
 nmap <ip> -p139,445 -sV -sC
 smbclient -N -L //<ip>                 # list share-ov (null session)
-smbclient //<ip>/<share> -N            # pripojenie
-smbmap -H <ip>                         # prehľad práv na share-och
+smbclient //<ip>/<share> -N            # pripojenie (null session)
+smbclient //<ip>/<share> -U <user>     # s menom (vyzve na heslo)
+smbmap -H <ip>                         # prehľad práv (READ/WRITE) na share-och
+smbmap -H <ip> -u <user> -p <pass> -R  # rekurzívny výpis s creds
 ```
+
+> Hromadné stiahnutie v `smbclient` session: `recurse ON`, `prompt OFF`, potom `mget *`.
 
 ### RPC
 
