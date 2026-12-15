@@ -16,7 +16,7 @@ v slovenčine. Placeholdery: `<ip>`, `<target>`, `<url>`, `<user>`, `<pass>`.
 | 03 | [DNS enumeration](./03-dns-enumeration.md) | `dig`, zone transfer, subdomain brute-force |
 | 04 | [Network services](./04-network-services.md) | FTP, SMB, NFS, SMTP, IMAP/POP3, SNMP, DB, IPMI, SSH, WinRM |
 | 05 | [Exploitation & privesc](./05-exploitation-and-privesc.md) | reverse shelly, file transfer, searchsploit/msf, privesc |
-| 06 | [File transfers](./06-file-transfers.md) | Windows/Linux prenos: PowerShell, SMB, FTP, base64, WebDAV |
+| 06 | [File transfers](./06-file-transfers.md) | **Windows** (PowerShell, LOLBAS, SMB, FTP, base64, WebDAV) + **Linux** (wget/curl, /dev/tcp, scp, web servery) |
 | 99 | [Resources](./99-resources.md) | cheat-sheety, frameworky, OSINT, wordlisty |
 
 ---
